@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Orangerie | Haute Cuisine Salad Bar</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* $10K Dark Luxury Color System */
+        :root {
+            --bg-main: #0D0F0E;       /* ดำชาร์โคลหรูหรา */
+            --bg-secondary: #141815;  /* ดำโทนสว่างขึ้นสำหรับแบ่งเซกชัน */
+            --gold-primary: #DFBA73;  /* ทองแชมเปญพรีเมียม */
+            --gold-muted: #A68B56;     /* ทองหม่นโทนเรียบหรู */
+            --text-light: #E5EAE6;     /* ขาวนวลสบายตา */
+            --text-muted: #8A948E;     /* เทาอมเขียวเนื้อแมตต์ */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lora', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Custom Selection Colors */
+        ::selection {
+            background: var(--gold-primary);
+            color: var(--bg-main);
+        }
+
+        /* Header Navigation */
+        header {
+            padding: 40px 8vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--gold-primary);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            margin-left: 50px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: color 0.4s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--gold-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            background: radial-gradient(circle at center, #161F1A 0%, var(--bg-main) 70%);
+        }
+
+        .hero-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--gold-primary);
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 30px;
+            max-width: 900px;
+            color: var(--text-light);
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold-primary);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        .btn {
+            padding: 16px 45px;
+            color: var(--gold-primary);
+            text-decoration: none;
+            font-family: var(--font-heading);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border: 1px solid var(--gold-muted);
+            background: transparent;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn:hover {
+            background-color: var(--gold-primary);
+            color: var(--bg-main);
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 30px rgba(223, 186, 115, 0.15);
+        }
+
+        /* Philosophy Section */
+        .philosophy-section {
+            padding: 140px 8vw; 
+            background-color: var(--bg-secondary); 
+            text-align: center;
+            border-top: 1px solid rgba(223, 186, 115, 0.05);
+            border-bottom: 1px solid rgba(223, 186, 115, 0.05);
+        }
+
+        .philosophy-content {
+            max-width: 750px; 
+            margin: 0 auto;
+        }
+
+        .philosophy-tag {
+            font-family: var(--font-heading); 
+            color: var(--gold-muted); 
+            font-style: italic; 
+            letter-spacing: 2px; 
+            display: block; 
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .philosophy-section h2 {
+            font-family: var(--font-heading); 
+            font-size: 2.8rem; 
+            font-weight: 400; 
+            margin-bottom: 35px; 
+            line-height: 1.4;
+            color: var(--text-light);
+        }
+
+        .philosophy-section p {
+            color: var(--text-muted); 
+            font-size: 1.1rem; 
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 140px 8vw;
+            background-color: var(--bg-main);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gold-muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 60px;
+        }
+
+        /* Luxury Filter Controls */
+        .filter-container {
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            margin-bottom: 70px; 
+            font-family: var(--font-heading);
+        }
+
+        .filter-btn {
+            background: none; 
+            border: none; 
+            padding: 10px 5px; 
+            cursor: pointer; 
+            color: var(--text-muted); 
+            font-size: 12px; 
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .filter-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--gold-primary);
+            transition: width 0.4s ease;
+        }
+
+        .filter-btn.active {
+            color: var(--gold-primary);
+        }
+
+        .filter-btn.active::after {
+            width: 100%;
+        }
+
+        /* Menu Grid with Luxury Styling */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+        }
+
+        .menu-item {
+            text-align: left;
+            background-color: var(--bg-secondary);
+            padding: 25px;
+            border: 1px solid rgba(223, 186, 115, 0.03);
+            transition: border 0.4s ease;
+        }
+
+        .menu-item:hover {
+            border-color: rgba(223, 186, 115, 0.15);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(20%) brightness(90%);
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .menu-item:hover .menu-img {
+            transform: scale(1.05);
+        }
+
+        .menu-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed rgba(138, 148, 142, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .menu-item h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .price {
+            font-family: var(--font-heading);
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .menu-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Contact / Salon Info Section */
+        .contact-section {
+            padding: 120px 8vw; 
+            background-color: var(--bg-secondary); 
+            text-align: center; 
+            border-top: 1px solid rgba(223, 186, 115, 0.05);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+        }
+
+        .contact-section h4 {
+            font-family: var(--font-heading); 
+            font-size: 1.1rem; 
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            color: var(--gold-primary);
+        }
+
+        .contact-section p {
+            color: var(--text-muted); 
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 8vw;
+            text-align: center;
+            background-color: var(--bg-main);
+            border-top: 1px solid rgba(223, 186, 115, 0.03);
+        }
+
+        footer p {
+            font-size: 0.8rem; 
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Motion that whispers: Reveal setup */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            header { padding: 30px 20px; }
+            nav { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            .philosophy-section h2 { font-size: 2rem; }
+            .section-title { font-size: 2.2rem; }
+            .filter-container { gap: 15px; }
+            .menu-grid { gap: 30px; }
+            .img-container { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">L'Orangerie.</div>
+        <nav>
+            <a href="#about">The Philosophy</a>
+            <a href="#menu">The Menu</a>
+            <a href="#contact">The Salon</a>
+        </nav>
+    </header>
+
+    <section class="hero reveal">
+        <span class="hero-tag">Artisan Salad Bar</span>
+        <h1>Nature's finest,<br>computed in <em>purest form</em>.</h1>
+        <p>Experience an elevated approach to organic gastronomy. Sourced from single-origin farms, curated with micro-seasonal ingredients.</p>
+        <a href="#menu" class="btn">View Collection</a>
+    </section>
+
+    <section id="about" class="philosophy-section">
+        <div class="reveal philosophy-content">
+            <span class="philosophy-tag">The Narrative</span>
+            <h2>"We do not just serve organic greens; we edit them."</h2>
+            <p>Redefining the luxury salad experience, we select only fully matured organic vegetables grown under optimal conditions in controlled-environment farms. Paired with meticulously crafted, artisanal dressings, we transform a healthy dish into a culinary work of art.</p>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <h2 class="section-title reveal">The Collection</h2>
+        <p class="section-subtitle reveal">Micro-Seasonal Signatures</p>
+        
+        <div class="reveal filter-container">
+            <button class="filter-btn active" data-category="all">All Creations</button>
+            <button class="filter-btn" data-category="vegan">Botanical (Vegan)</button>
+            <button class="filter-btn" data-category="nut-free">Nut-Free</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item reveal nut-free">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=2070&auto=format&fit=crop" alt="The Harvest Bowl" class="menu-img">
+                </div>
+                <div class="menu-meta">
+                    <h3>The Harvest Bowl</h3>
+                    <div class="price">240.-</div>
+                </div>
+                <p>Roasted sweet potato, wild heirloom kale, organic quinoa, aged goat cheese, balsamic reduction.</p>
+            </div>
+            
+            <div class="menu-item reveal vegan nut-free">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1974&auto=format&fit=crop" alt="Green Goddess" class="menu-img">
+                </div>
+                <div class="menu-meta">
+                    <h3>Green Goddess</h3>
+                    <div class="price">220.-</div>
+                </div>
+                <p>Assorted premium greens, hass avocado, compressed cucumber, house-crafted green goddess nectar.</p>
+            </div>
+            
+            <div class="menu-item reveal vegan">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1550304943-4f24f54ddde9?q=80&w=2070&auto=format&fit=crop" alt="Summer Citrus" class="menu-img">
+                </div>
+                <div class="menu-meta">
+                    <h3>Summer Citrus</h3>
+                    <div class="price">260.-</div>
+                </div>
+                <p>Wild arugula, sun-ripened grapefruit, infused fennel, Sicilian pistachios, white balsamic vinaigrette.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-grid">
+            <div class="reveal">
+                <h4>The Salon</h4>
+                <p>123 Sukhumvit Road, Khlong Toei,<br>Bangkok, Thailand</p>
+            </div>
+            <div class="reveal">
+                <h4>The Hours</h4>
+                <p>Mon - Fri &bull; 08:00 - 20:00<br>Sat - Sun &bull; 09:00 - 18:00</p>
+            </div>
+            <div class="reveal">
+                <h4>The Concierge</h4>
+                <p>reserve@lorangerie.com<br>+66 (0) 2 123 4567</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p class="reveal">&copy; 2026 L'Orangerie Salon. Point of view, not a template.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
